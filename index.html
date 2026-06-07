@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>De Vulgari Eloquentia — Dante Alighieri</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --parchment: #f4efe4;
+    --ink: #1a1208;
+    --sepia: #4a3520;
+    --rust: #8b3a1a;
+    --gold: #b8860b;
+    --gold-light: #d4a843;
+    --cream: #faf7f0;
+    --border: #c8b89a;
+    --tab-active: #2c1f0a;
+    --tab-hover: #4a2e0e;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--parchment); font-family: 'EB Garamond', Georgia, serif; color: var(--ink); min-height: 100vh; padding-bottom: 60px; }
+  .header { background: linear-gradient(135deg, #1a0f02 0%, #2c1f0a 50%, #4a2e0e 100%); padding: 50px 48px 38px; border-bottom: 4px solid var(--gold); position: relative; overflow: hidden; }
+  .header::before { content:''; position:absolute; inset:0; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Ccircle cx='40' cy='40' r='30' fill='none' stroke='rgba(212,168,67,0.05)' stroke-width='1'/%3E%3C/svg%3E") repeat; pointer-events:none; }
+  .header-sup { text-align:center; font-family:'Cinzel',serif; font-size:0.68rem; letter-spacing:6px; color:rgba(212,168,67,0.6); margin-bottom:14px; }
+  .header h1 { font-family:'Cinzel',serif; font-size:clamp(1.6rem,4vw,2.8rem); font-weight:600; color:var(--gold-light); text-align:center; line-height:1.2; text-shadow:0 2px 16px rgba(0,0,0,0.5); margin-bottom:10px; font-style:italic; }
+  .header-author { text-align:center; font-family:'Cinzel',serif; font-size:1rem; color:rgba(212,168,67,0.75); letter-spacing:4px; margin-bottom:6px; }
+  .header-meta { text-align:center; font-family:'EB Garamond',serif; font-size:0.9rem; font-style:italic; color:rgba(212,168,67,0.45); }
+  .header-line { margin:22px auto 0; width:220px; height:1px; background:linear-gradient(to right,transparent,var(--gold-light),transparent); opacity:0.4; }
+  .container { max-width:1120px; margin:0 auto; padding:0 24px; }
+  .tabs-wrapper { margin-top:34px; }
+  .section-label { font-family:'Cinzel',serif; font-size:0.68rem; letter-spacing:4px; color:var(--gold); margin-bottom:10px; padding-left:2px; opacity:0.8; }
+  .tabs-nav { display:flex; flex-wrap:wrap; gap:3px; border-bottom:2px solid var(--border); }
+  .tab-btn { background:transparent; border:1px solid transparent; border-bottom:none; padding:9px 15px 11px; font-family:'Cinzel',serif; font-size:0.74rem; letter-spacing:1px; color:var(--sepia); cursor:pointer; position:relative; bottom:-2px; border-radius:4px 4px 0 0; transition:all 0.2s; white-space:nowrap; }
+  .tab-btn:hover { background:rgba(74,53,32,0.07); color:var(--tab-hover); border-color:var(--border); }
+  .tab-btn.active { background:var(--cream); border-color:var(--border); border-bottom-color:var(--cream); color:var(--rust); font-weight:600; z-index:2; }
+  .tab-num { display:inline-block; background:var(--gold); color:#fff; font-size:0.6rem; width:17px; height:17px; border-radius:50%; line-height:17px; text-align:center; margin-right:5px; vertical-align:middle; margin-top:-2px; transition:background 0.2s; }
+  .tab-btn.active .tab-num, .tab-btn:hover .tab-num { background:var(--rust); }
+  .tab-panel { display:none; background:var(--cream); border:1px solid var(--border); border-top:none; border-radius:0 0 6px 6px; animation:fadeIn 0.28s ease; }
+  .tab-panel.active { display:block; }
+  @keyframes fadeIn { from{opacity:0;transform:translateY(5px);}to{opacity:1;transform:translateY(0);} }
+  .panel-inner { padding:40px 50px 46px; }
+  .panel-header { display:flex; align-items:flex-start; gap:22px; margin-bottom:30px; padding-bottom:22px; border-bottom:1px solid var(--border); }
+  .panel-num { font-family:'Cinzel',serif; font-size:3rem; font-weight:600; color:var(--border); line-height:1; flex-shrink:0; letter-spacing:-2px; }
+  .panel-titles { flex:1; }
+  .panel-book { font-family:'Cinzel',serif; font-size:0.65rem; letter-spacing:3px; color:var(--gold); text-transform:uppercase; margin-bottom:5px; }
+  .panel-title { font-family:'Cormorant Garamond',serif; font-size:clamp(1.25rem,2.5vw,1.8rem); font-weight:600; color:var(--tab-active); line-height:1.2; margin-bottom:7px; }
+  .panel-title em { font-style:italic; color:var(--rust); }
+  .panel-latin { font-family:'EB Garamond',serif; font-size:0.9rem; font-style:italic; color:rgba(74,53,32,0.55); }
+  .section-title { font-family:'Cinzel',serif; font-size:0.75rem; letter-spacing:3px; color:var(--rust); text-transform:uppercase; margin-bottom:14px; display:flex; align-items:center; gap:12px; }
+  .section-title::after { content:''; flex:1; height:1px; background:linear-gradient(to right,var(--border),transparent); }
+  .content-section { margin-bottom:30px; }
+  .content-section:last-child { margin-bottom:0; }
+  .content-text { font-size:1.07rem; line-height:1.82; color:var(--ink); text-align:justify; hyphens:auto; }
+  .content-text p { margin-bottom:1em; }
+  .content-text p:last-child { margin-bottom:0; }
+  .content-text strong { font-weight:600; color:var(--sepia); }
+  .content-text em { font-style:italic; color:var(--rust); }
+  .latin-box { margin:20px 0; display:grid; grid-template-columns:1fr 1fr; gap:0; border:1px solid var(--border); border-radius:4px; overflow:hidden; }
+  .latin-col,.trans-col { padding:18px 22px; font-size:0.97rem; line-height:1.72; }
+  .latin-col { background:rgba(74,53,32,0.04); border-right:1px solid var(--border); font-style:italic; color:var(--sepia); }
+  .trans-col { background:rgba(184,134,11,0.03); color:var(--ink); }
+  .col-label { font-family:'Cinzel',serif; font-size:0.62rem; letter-spacing:3px; color:var(--gold); text-transform:uppercase; display:block; margin-bottom:8px; }
+  .pullquote { margin:22px 0; padding:18px 26px; border-left:3px solid var(--gold); background:rgba(184,134,11,0.04); font-family:'Cormorant Garamond',serif; font-size:1.12rem; font-style:italic; color:var(--sepia); line-height:1.68; border-radius:0 4px 4px 0; }
+  .pullquote cite { display:block; margin-top:8px; font-family:'Cinzel',serif; font-size:0.65rem; letter-spacing:2px; font-style:normal; color:var(--gold); text-transform:uppercase; }
+  .info-box { background:rgba(139,58,26,0.05); border:1px solid rgba(139,58,26,0.18); border-radius:4px; padding:15px 20px; margin:18px 0; font-size:0.95rem; color:var(--sepia); line-height:1.65; }
+  .info-box strong { color:var(--rust); font-family:'Cinzel',serif; font-size:0.7rem; letter-spacing:1px; text-transform:uppercase; display:block; margin-bottom:5px; }
+  .two-col { display:grid; grid-template-columns:1fr 1fr; gap:24px; margin:18px 0; }
+  .col-box { background:rgba(74,53,32,0.04); border:1px solid var(--border); border-radius:4px; padding:15px 18px; }
+  .col-box h4 { font-family:'Cinzel',serif; font-size:0.68rem; letter-spacing:2px; color:var(--rust); text-transform:uppercase; margin-bottom:10px; }
+  .col-box ul { list-style:none; padding:0; }
+  .col-box ul li { font-size:0.92rem; line-height:1.6; padding:4px 0; border-bottom:1px solid rgba(200,184,154,0.4); color:var(--ink); }
+  .col-box ul li:last-child { border-bottom:none; }
+  .col-box ul li::before { content:'◆'; color:var(--gold); font-size:0.48rem; margin-right:7px; vertical-align:middle; }
+  .key-concepts { display:flex; flex-wrap:wrap; gap:7px; margin-top:20px; }
+  .concept-tag { background:transparent; border:1px solid var(--gold); color:var(--sepia); padding:3px 11px; border-radius:20px; font-size:0.8rem; font-family:'Cinzel',serif; letter-spacing:0.5px; transition:all 0.2s; cursor:default; }
+  .concept-tag:hover { background:var(--gold); color:#fff; }
+  .footer { margin-top:48px; text-align:center; font-family:'Cinzel',serif; font-size:0.67rem; letter-spacing:3px; color:var(--sepia); opacity:0.4; }
+  @media(max-width:700px){.panel-inner{padding:22px 18px;}.latin-box,.two-col{grid-template-columns:1fr;}.latin-col{border-right:none;border-bottom:1px solid var(--border);}.panel-header{flex-direction:column;gap:10px;}.tab-btn{padding:7px 10px 9px;font-size:0.68rem;}}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-sup">✦ &nbsp; DANTE ALIGHIERI &nbsp; · &nbsp; C. 1303–1305 &nbsp; ✦</div>
+  <h1>De Vulgari Eloquentia</h1>
+  <div class="header-author">SULL'ELOQUENZA IN LINGUA VOLGARE</div>
+  <div class="header-meta">Due libri in latino · Incompiuto al capitolo XIV del Libro II</div>
+  <div class="header-line"></div>
+</div>
+
+<div class="container">
+<div class="tabs-wrapper">
+<div class="section-label">Seleziona il capitolo</div>
+<div class="tabs-nav" role="tablist">
+  <button class="tab-btn active" onclick="showTab('intro')" id="btn-intro"><span class="tab-num">·</span>Introduzione</button>
+  <button class="tab-btn" onclick="showTab('l1c1')" id="btn-l1c1"><span class="tab-num">I·1</span>Le due lingue</button>
+  <button class="tab-btn" onclick="showTab('l1c2')" id="btn-l1c2"><span class="tab-num">I·2</span>Adamo e l'ebraico</button>
+  <button class="tab-btn" onclick="showTab('l1c3')" id="btn-l1c3"><span class="tab-num">I·3</span>Babele</button>
+  <button class="tab-btn" onclick="showTab('l1c4')" id="btn-l1c4"><span class="tab-num">I·4</span>Le tre famiglie</button>
+  <button class="tab-btn" onclick="showTab('l1c5')" id="btn-l1c5"><span class="tab-num">I·5</span>I dialetti italiani</button>
+  <button class="tab-btn" onclick="showTab('l1c6')" id="btn-l1c6"><span class="tab-num">I·6</span>Il volgare illustre</button>
+  <button class="tab-btn" onclick="showTab('l1c7')" id="btn-l1c7"><span class="tab-num">I·7</span>Oc, oïl e sì</button>
+  <button class="tab-btn" onclick="showTab('l2c1')" id="btn-l2c1"><span class="tab-num">II·1</span>Chi può usarlo</button>
+  <button class="tab-btn" onclick="showTab('l2c2')" id="btn-l2c2"><span class="tab-num">II·2</span>La canzone</button>
+  <button class="tab-btn" onclick="showTab('l2c3')" id="btn-l2c3"><span class="tab-num">II·3</span>La stanza e il metro</button>
+  <button class="tab-btn" onclick="showTab('l2c4')" id="btn-l2c4"><span class="tab-num">II·4</span>Rima e vocaboli</button>
+</div>
+
+<!-- INTRO -->
+<div class="tab-panel active" id="panel-intro"><div class="panel-inner">
+  <div class="panel-header">
+    <div class="panel-num">·</div>
+    <div class="panel-titles">
+      <div class="panel-book">✦ Presentazione generale</div>
+      <div class="panel-title">Cos'è il <em>De Vulgari Eloquentia</em>?</div>
+      <div class="panel-latin">Dantis Alagherii de Vulgari Eloquentia libri duo</div>
+    </div>
+  </div>
+  <div class="content-section">
+    <div class="section-title">Contesto e datazione</div>
+    <div class="content-text">
+      <p>Il <em>De Vulgari Eloquentia</em> è un trattato in latino scritto da Dante Alighieri, probabilmente tra il <strong>1303 e il 1305</strong>, durante i primi anni del suo esilio da Firenze. È la prima opera della storia in cui si affronta in modo sistematico la questione di una <strong>lingua italiana comune</strong>, e il primo tentativo di elaborare una teoria scientifica della poesia in lingua volgare.</p>
+      <p>Dante lo scrisse in latino — la lingua del sapere — perché si rivolgeva a un pubblico di eruditi, e perché voleva conferire alla riflessione sulla lingua volgare la stessa dignità delle discipline accademiche medievali. Il paradosso è evidente: scrivere in latino per difendere la superiorità della lingua popolare. Ma per Dante non c'è contraddizione: il latino è lo strumento dell'analisi; il volgare è l'oggetto di studio e, in ultima istanza, il mezzo letterario più nobile.</p>
+      <p>L'opera rimase <strong>incompiuta</strong> al capitolo XIV del secondo libro. Il piano originario, che Dante annuncia, avrebbe compreso quattro libri. Ci è pervenuto solo il Libro I completo (sulla natura del linguaggio, la diversità linguistica e la ricerca del volgare illustre) e una parte del Libro II (sui generi letterari, lo stile tragico e la canzone).</p>
+    </div>
+  </div>
+  <div class="content-section">
+    <div class="section-title">Struttura e argomento centrale</div>
+    <div class="content-text">
+      <p>L'argomento centrale del trattato è la ricerca di un <strong>volgare illustre</strong> — una lingua letteraria italiana elevata — che trascenda tutti i dialetti regionali e locali. Dante sostiene che nessun dialetto italiano esistente è quel volgare illustre: né il siciliano, né il fiorentino, né il bolognese, né il veneziano. Il volgare illustre esiste in potenza, latente nei migliori poeti che si allontanano dai loro dialetti locali per avvicinarsi a una lingua sovraregionale di eccellenza.</p>
+    </div>
+    <div class="two-col">
+      <div class="col-box">
+        <h4>Libro I — La natura del linguaggio</h4>
+        <ul>
+          <li>Definizione di lingua volgare vs. grammatica</li>
+          <li>L'origine del parlare umano (Adamo)</li>
+          <li>La Torre di Babele e la diversità linguistica</li>
+          <li>Le tre famiglie di lingue europee (oc, oïl, sì)</li>
+          <li>Rassegna critica di tutti i dialetti italiani</li>
+          <li>Definizione del <em>volgare illustre</em></li>
+        </ul>
+      </div>
+      <div class="col-box">
+        <h4>Libro II — La poetica del volgare illustre</h4>
+        <ul>
+          <li>Chi può usare il volgare illustre?</li>
+          <li>I tre temi degni: armi, amore, virtù</li>
+          <li>La canzone come forma suprema</li>
+          <li>Lo stile tragico: vocabolario, costruzione</li>
+          <li>La stanza: struttura, piedi, fronte, sirma</li>
+          <li>Metro, rima e le loro regole (incompiuto)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="content-section">
+    <div class="section-title">Importanza storica</div>
+    <div class="content-text">
+      <p>Il <em>De Vulgari Eloquentia</em> è, nelle parole di molti filologi, <strong>il primo trattato di linguistica romanza</strong> della storia occidentale. Anticipa di molti secoli nozioni che la linguistica moderna considererà fondamentali: la distinzione tra lingua naturale e lingua artificiale, la variabilità storica delle lingue, la differenza tra norma e uso, la relazione tra lingua e pensiero.</p>
+      <p>Sul piano letterario, rappresenta anche la prima <strong>poetica sistematica della lirica italiana</strong>: nel descrivere la canzone, le sue parti e le sue regole, Dante sta codificando la pratica dei poeti del Dolce Stil Novo — inclusa la propria — e la eleva al rango di arte regolata. Non è casuale che i suoi esempi privilegiati siano Guido Guinizelli, Cino da Pistoia, e lui stesso.</p>
+    </div>
+  </div>
+  <div class="key-concepts">
+    <span class="concept-tag">Volgare illustre</span><span class="concept-tag">Linguistica romanza</span><span class="concept-tag">Dolce Stil Novo</span><span class="concept-tag">Esilio di Dante</span><span class="concept-tag">Lingua naturale vs. grammatica</span><span class="concept-tag">Poetica medievale</span>
+  </div>
+</div></div>
+
+<!-- L1C1 -->
+<div class="tab-panel" id="panel-l1c1"><div class="panel-inner">
+  <div class="panel-header">
+    <div class="panel-num">I·1</div>
+    <div class="panel-titles">
+      <div class="panel-book">✦ Libro I · Capitoli I–III</div>
+      <div class="panel-title">Le due lingue: <em>volgare</em> e <em>grammatica</em></div>
+      <div class="panel-latin">De locutione vulgari et grammatica</div>
+    </div>
+  </div>
+  <div class="content-section">
+    <div class="section-title">Scopo del trattato (Cap. I)</div>
+    <div class="content-text">
+      <p>Dante apre il trattato riconoscendo che <strong>nessuno prima di lui</strong> ha scritto sulla dottrina dell'eloquenza volgare, nonostante sia la lingua che tutti usiamo — uomini, donne e bambini — dal primo momento in cui cominciamo a distinguere i suoni. Vuole fare luce su questa lingua per coloro che «camminano come ciechi per le piazze», confondendo l'anteriore col posteriore.</p>
+    </div>
+    <div class="latin-box">
+      <div class="latin-col"><span class="col-label">Latino originale</span>Cum neminem ante nos de vulgaris eloquentie doctrina quicquam inveniamus tractasse [...] locutioni vulgarium gentium prodesse temptabimus.</div>
+      <div class="trans-col"><span class="col-label">Traduzione</span>Non trovando che nessuno prima di noi abbia trattato la dottrina dell'eloquenza volgare [...] tenteremo di essere utili al parlare dei popoli volgari.</div>
+    </div>
+    <div class="content-text">
+      <p>La metafora con cui Dante riassume il suo obiettivo è bella: vuole preparare <strong>il più dolce idromele</strong>, mescolando l'acqua del suo ingegno con il meglio preso da altri. È un'immagine di modestia sapiente — riconosce che compilerà e selezionerà, non inventerà tutto da solo — ma anche di ambizione: l'idromele, miscela di acqua e miele, era la bevanda degli dèi nella tradizione classica.</p>
+    </div>
+  </div>
+  <div class="content-section">
+    <div class="section-title">Definizione della lingua volgare</div>
+    <div class="content-text"><p>Dante stabilisce una distinzione fondamentale tra due tipi di lingua:</p></div>
+    <div class="two-col">
+      <div class="col-box">
+        <h4>Locutio vulgaris — Lingua volgare</h4>
+        <ul>
+          <li>Quella che i bambini imparano imitando chi li circonda</li>
+          <li>Si acquisisce senza alcuna regola</li>
+          <li>È la prima lingua del genere umano</li>
+          <li>Tutto il mondo la usa, seppur divisa in varianti</li>
+          <li>È <em>naturale</em> per noi</li>
+          <li>È la più <strong>nobile</strong> delle due</li>
+        </ul>
+      </div>
+      <div class="col-box">
+        <h4>Grammatica — La grammatica (il latino)</h4>
+        <ul>
+          <li>Lingua «secondaria», acquisita tramite studio</li>
+          <li>I romani la chiamarono <em>grammatica</em></li>
+          <li>Ce l'hanno anche i greci e altri popoli</li>
+          <li>Richiede molto tempo e fatica</li>
+          <li>Solo pochi riescono a padroneggiarla</li>
+          <li>È <em>artificiale</em>, costruita per convenzione</li>
+        </ul>
+      </div>
+    </div>
+    <div class="content-text">
+      <p>Questa distinzione è rivoluzionaria per l'epoca. Nel proclamare che la lingua volgare è <strong>più nobile</strong> del latino, Dante rovescia la gerarchia medievale dominante. Il suo argomento poggia su tre pilastri: fu la prima lingua dell'umanità; è universale (tutti i popoli la usano); ed è naturale, non artificiale. La grammatica (il latino) è una lingua costruita dai sapienti per conservare il sapere attraverso il tempo e lo spazio, utile ma derivata.</p>
+    </div>
+  </div>
+  <div class="content-section">
+    <div class="section-title">Il linguaggio come necessità esclusivamente umana (Cap. II–III)</div>
+    <div class="content-text">
+      <p>Perché solo l'essere umano parla? Dante risponde con una catena di argomenti filosofico-teologici. Gli angeli non hanno bisogno di parlare perché comunicano direttamente per via intellettuale, o attraverso lo «specchio fulgentissimo» — Dio — in cui tutti si contemplano. Gli animali inferiori non ne hanno bisogno perché agiscono per istinto naturale, e tutti quelli della stessa specie hanno gli stessi atti e passioni: si capiscono già senza parole.</p>
+      <p>L'essere umano occupa una posizione intermedia: a differenza dell'angelo non può comunicarsi per pura intuizione spirituale, perché <strong>lo spirito umano è velato dall'opacità del corpo mortale</strong>; a differenza dell'animale, si muove per ragione e non per istinto, e ogni individuo sembra quasi una specie a sé.</p>
+    </div>
+    <div class="pullquote">
+      «Il genere umano aveva bisogno di avere un segno razionale e sensibile per comunicarsi reciprocamente i propri concetti: razionale, perché doveva essere preso dalla ragione e portato alla ragione; sensibile, perché nulla può passare da una ragione all'altra se non attraverso un mezzo sensibile.»
+      <cite>— Libro I, Cap. III</cite>
+    </div>
+    <div class="content-text">
+      <p>La definizione che emerge da quest'analisi è precisa e moderna: il linguaggio è un <strong>segno a un tempo razionale e sensibile</strong>. Razionale perché significa qualcosa per convenzione (<em>ad placitum</em>); sensibile perché è un suono che percepiamo coi sensi. Dante respinge anche le obiezioni bibliche: il serpente che parlò a Eva e l'asina di Balaam non parlarono davvero — un angelo e il diavolo mossero i loro organi per produrre suoni articolati, ma questo non era linguaggio in senso proprio.</p>
+    </div>
+  </div>
+  <div class="key-concepts">
+    <span class="concept-tag">Lingua naturale vs. artificiale</span><span class="concept-tag">Latino medievale</span><span class="concept-tag">Segno linguistico</span><span class="concept-tag">Razionalità del linguaggio</span><span class="concept-tag">Angeli e animali</span>
+  </div>
+</div></div>
+
+<!-- L1C2 -->
+<div class="tab-panel" id="panel-l1c2"><div class="panel-inner">
+  <div class="panel-header">
+    <div class="panel-num">I·2</div>
+    <div class="panel-titles">
+      <div class="panel-book">✦ Libro I · Capitoli IV–VI</div>
+      <div class="panel-title">Il primo parlante: Adamo e la lingua ebraica</div>
+      <div class="panel-latin">De primo loquente et de lingua hebraica</div>
+    </div>
+  </div>
+  <div class="content-section">
+    <div class="section-title">Chi parlò per primo? (Cap. IV)</div>
+    <div class="content-text">
+      <p>Dante si pone la domanda teologica: chi fu il primo essere umano a parlare, cosa disse, a chi, dove, quando e in quale lingua? La Scrittura presenta Eva come prima parlante (la sua risposta al serpente nel Genesi). Ma Dante la scarta con un argomento di dignità: sarebbe sconveniente che un atto tanto eccelso come il primo parlare umano fosse provenuto prima dalla donna che dall'uomo. Conclude dunque che fu <strong>Adamo</strong> il primo a parlare.</p>
+      <p>E qual fu la prima cosa che disse? Dante non esita: la prima parola fu il nome di <strong>Dio</strong>, in ebraico <em>El</em>. Sarebbe assurdo che il primo essere umano nominasse qualcosa prima di Colui da cui e per cui era stato fatto. Come dopo la caduta tutti iniziano il loro parlare col lamento (<em>heu</em>), è ragionevole che prima della caduta cominciasse con la gioia — e nessuna gioia esiste fuori da Dio.</p>
+    </div>
+    <div class="latin-box">
+      <div class="latin-col"><span class="col-label">Latino</span>ipsum fuisse quod 'Deus' est, scilicet El, vel per modum interrogationis vel per modum responsionis.</div>
+      <div class="trans-col"><span class="col-label">Traduzione</span>Fu ciò che è «Dio», cioè El, sia in forma di domanda sia in forma di risposta.</div>
+    </div>
+  </div>
+  <div class="content-section">
+    <div class="section-title">Parlò Dio? La voce divina (Cap. V)</div>
+    <div class="content-text">
+      <p>Sorge un'obiezione: se Adamo rispose a Dio, significa che Dio parlò? Non contraddice questo la tesi che il linguaggio sia esclusivo dell'uomo? Dante risponde con eleganza: Dio non usò il linguaggio umano, ma mosse l'aria — proprio come la muove per produrre tuoni, lampi e neve — per articolare certe parole. Chi separò le acque dai cieli può ben muovere l'aria per formare parole.</p>
+      <p>Il primo luogo del parlare umano fu dunque il <strong>paradiso</strong> o fuori di esso, a seconda di quando esattamente Adamo fu creato e quando ricevette il soffio vitale.</p>
+    </div>
+  </div>
+  <div class="content-section">
+    <div class="section-title">La lingua originale: l'ebraico (Cap. VI)</div>
+    <div class="content-text"><p>Qui Dante fa una delle sue dichiarazioni più celebri e personali:</p></div>
+    <div class="pullquote">
+      «Noi, per i quali il mondo è patria come per i pesci il mare, benché abbiamo bevuto dell'Arno prima di avere i denti e amiamo Firenze al punto da soffrire ingiustamente l'esilio per averla amata, appoggiamiamo le spalle del nostro giudizio sulla ragione più che sul senso.»
+      <cite>— Libro I, Cap. VI</cite>
+    </div>
+    <div class="content-text">
+      <p>È una delle frasi più commoventi del trattato: Dante confessa il suo amore per Firenze e il suo esilio ingiusto, ma afferma che quell'amore non lo accecherà alla ragione. La sua patria è il mondo intero. Conclude che la lingua originale donata da Dio ad Adamo era una <strong>forma di linguaggio</strong> concreata con l'anima — tanto nel vocabolario quanto nella sintassi e nella pronuncia —, che tutti i discendenti di Adamo usarono fino alla Torre di Babele. Questa lingua fu ereditata solo dai figli di <em>Heber</em> (gli ebrei), che per questo si chiamarono così. L'ebraico fu la lingua in cui parlò l'umanità prima della confusione, e la lingua di cui si sarebbe servito il Redentore.</p>
+    </div>
+    <div class="info-box">
+      <strong>Nota teologica importante</strong>
+      La tesi che l'ebraico sia la lingua originale divina era comune nella teologia medievale. Ciò che è insolito in Dante è la precisione linguistica con cui la formula: parla di <em>forma locutionis</em> come di qualcosa che include tanto il lessico (<em>vocabula</em>) quanto la sintassi (<em>constructio</em>) e la fonologia (<em>prolatio</em>), anticipando le tre dimensioni del sistema linguistico.
+    </div>
+  </div>
+  <div class="key-concepts">
+    <span class="concept-tag">Adamo primo parlante</span><span class="concept-tag">Lingua ebraica</span><span class="concept-tag">Esilio di Dante</span><span class="concept-tag">Teologia del linguaggio</span><span class="concept-tag">Forma locutionis</span>
+  </div>
+</div></div>
+
+<!-- L1C3 -->
+<div class="tab-panel" id="panel-l1c3"><div class="panel-inner">
+  <div class="panel-header">
+    <div class="panel-num">I·3</div>
+    <div class="panel-titles">
+      <div class="panel-book">✦ Libro I · Capitolo VII</div>
+      <div class="panel-title">La Torre di Babele e la confusione delle lingue</div>
+      <div class="panel-latin">De turri Babel et confusione linguarum</div>
+    </div>
+  </div>
+  <div class="content-section">
+    <div class="section-title">Il lamento morale di Dante</div>
+    <div class="content-text">
+      <p>Il capitolo VII è, nel tono, il più retorico e acceso di tutto il Libro I. Dante lo apre con un'esclamazione di vergogna («Che vergogna, ahimè, rinnovare ora l'ignominia del genere umano!») e sviluppa una meditazione sulla superbia umana come causa della diversità linguistica.</p>
+      <p>Enumera le tre grandi trasgressioni dell'umanità: la prima fu la caduta di Adamo ed Eva dal paradiso; la seconda, il diluvio universale. Ma la specie umana, «miserabile», preferì commettere un <strong>terzo crimine</strong> — come dice il proverbio: «Non monterai il cavallo cattivo per la terza volta».</p>
+    </div>
+    <div class="latin-box">
+      <div class="latin-col"><span class="col-label">Latino</span>Presumpsit ergo in corde suo incurabilis homo, sub persuasione gigantis Nembroth, arte sua non solum superare naturam, sed etiam ipsum naturantem, qui Deus est.</div>
+      <div class="trans-col"><span class="col-label">Traduzione</span>L'uomo incorreggibile presunse nel suo cuore, persuaso dal gigante Nembrot, di superare con la sua arte non solo la natura, ma anche colui che la crea, che è Dio.</div>
+    </div>
+  </div>
+  <div class="content-section">
+    <div class="section-title">La confusione secondo i mestieri</div>
+    <div class="content-text">
+      <p>Dante fa una descrizione vivace della costruzione della torre: chi comandava, chi progettava, chi alzava muri, chi li misurava col filo a piombo, chi li intonacava con la cazzuola, chi tagliava pietre, chi le trasportava per mare o per terra. Quando sopraggiunse la confusione divina, <strong>ciascun gruppo di lavoratori ricevette una lingua diversa</strong> secondo il mestiere che svolgeva.</p>
+    </div>
+    <div class="info-box">
+      <strong>Un'idea originale di Dante su Babele</strong>
+      La Bibbia non specifica come si distribuirono le lingue tra i costruttori della torre. Dante inventa una spiegazione linguisticamente coerente: a ciascun gruppo di mestiere fu assegnata una lingua diversa. Aggiunge inoltre che quanto più eccellente era il mestiere praticato, tanto più barbara e rozza risultò la lingua assegnata come castigo. Solo coloro che conservarono la lingua sacra (il ceppo di Sem, antenati degli ebrei) non parteciparono all'opera e preservarono l'idioma originale.
+    </div>
+  </div>
+  <div class="key-concepts">
+    <span class="concept-tag">Torre di Babele</span><span class="concept-tag">Nembrot</span><span class="concept-tag">Diversità linguistica</span><span class="concept-tag">Superbia umana</span><span class="concept-tag">Castigo divino</span>
+  </div>
+</div></div>
+
+<!-- L1C4 -->
+<div class="tab-panel" id="panel-l1c4"><div class="panel-inner">
+  <div class="panel-header">
+    <div class="panel-num">I·4</div>
+    <div class="panel-titles">
+      <div class="panel-book">✦ Libro I · Capitoli VIII–IX</div>
+      <div class="panel-title">Le tre famiglie linguistiche d'Europa</div>
+      <div class="panel-latin">De tribus linguis europeis: oc, oïl, sì</div>
+    </div>
+  </div>
+  <div class="content-section">
+    <div class="section-title">La dispersione verso l'Europa (Cap. VIII)</div>
+    <div class="content-text">
+      <p>Dopo Babele, gli uomini si dispersero per tutto il mondo. Quelli giunti in Europa portarono con sé un idioma suddiviso in tre rami. I parlanti del <strong>sud dell'Europa occidentale</strong> tennero una variante; quelli del <strong>nord d'Europa</strong> un'altra; e i <strong>greci</strong> — che occuparono parte dell'Europa e parte dell'Asia — una terza. Dante distingue le tre lingue in base alla parola con cui ciascun popolo dice <em>sì</em>:</p>
+    </div>
+    <div class="two-col">
+      <div class="col-box">
+        <h4>Le tre lingue del «sì»</h4>
+        <ul>
+          <li><strong>Oc</strong> — i provenzali e gli ispanici (sud)</li>
+          <li><strong>Oïl</strong> — i francesi (nord)</li>
+          <li><strong>Sì</strong> — gli italiani (est e centro)</li>
+        </ul>
+      </div>
+      <div class="col-box">
+        <h4>Prova della loro origine comune</h4>
+        <ul>
+          <li>Condividono molte parole: <em>Deus, celum, amor, mare, terra</em></li>
+          <li>Stesse forme verbali di base: <em>est, vivit, moritur, amat</em></li>
+          <li>La convergenza lessicale prova il tronco comune</li>
+          <li>La divergenza fonetica prova la separazione posteriore</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="content-section">
+    <div class="section-title">Perché le lingue cambiano nel tempo (Cap. IX)</div>
+    <div class="content-text">
+      <p>Dante si sofferma qui su un tema di grande modernità linguistica: perché le lingue variano? La sua risposta è completamente secolare e naturalistica. La lingua volgare — a differenza del latino artificialmente fissato — dipende dal <strong>libero arbitrio umano</strong> (<em>beneplacitum</em>), e l'uomo è «l'animale più instabile e variabile» che esiste.</p>
+    </div>
+    <div class="pullquote">
+      «Se i pavesi antichissimi risorgessero adesso, parlerebbero con i moderni pavesi in una lingua diversa o distinta.»
+      <cite>— Libro I, Cap. IX</cite>
+    </div>
+    <div class="content-text">
+      <p>Il cambiamento linguistico è graduale e impercettibile, come l'invecchiamento di un giovane: non lo notiamo perché avviene troppo lentamente. Solo confrontando epoche molto distanti si vede la differenza. Quanto più i gruppi sono separati nello spazio e nel tempo, tanto più differisce il loro parlare. Questa constatazione porta Dante a spiegare l'invenzione della <strong>grammatica</strong> (il latino): i sapienti crearono una lingua artificialmente fissata e invariabile per non perdere l'accesso alle opere antiche a causa della variazione linguistica.</p>
+    </div>
+    <div class="info-box">
+      <strong>Anticipazione della linguistica storica</strong>
+      La descrizione dantesca del cambiamento linguistico graduale e inconscio è straordinariamente moderna. L'idea che le lingue varino per volontà umana individuale e collettiva, e che tale variazione sia proporzionale alla distanza temporale e spaziale, prefigura i principi della grammatica storica comparata dell'Ottocento.
+    </div>
+  </div>
+  <div class="key-concepts">
+    <span class="concept-tag">Lingue oc / oïl / sì</span><span class="concept-tag">Cambiamento linguistico</span><span class="concept-tag">Linguistica storica</span><span class="concept-tag">Latino come lingua fissata</span><span class="concept-tag">Variazione dialettale</span>
+  </div>
+</div></div>
+
+<!-- L1C5 -->
+<div class="tab-panel" id="panel-l1c5"><div class="panel-inner">
+  <div class="panel-header">
+    <div class="panel-num">I·5</div>
+    <div class="panel-titles">
+      <div class="panel-book">✦ Libro I · Capitoli X–XV</div>
+      <div class="panel-title">Il percorso critico tra i dialetti d'Italia</div>
+      <div class="panel-latin">De variis Italiae dialectis et eorum reprobatione</div>
+    </div>
+  </div>
+  <div class="content-section">
+    <div class="section-title">Il metodo: la metafora della caccia</div>
+    <div class="content-text">
+      <p>Dante organizza il suo percorso dialettico come una <strong>caccia</strong>: va a cercare la pantera — il volgare illustre — che odora bene dappertutto ma non si lascia vedere in nessun luogo concreto. Per raggiungerla, deve prima sgombrare il terreno, eliminando uno per uno tutti i dialetti che non sono il volgare illustre.</p>
+    </div>
+  </div>
+  <div class="content-section">
+    <div class="section-title">I dialetti respinti (Cap. XI–XIV)</div>
+    <div class="content-text"><p>Il giudizio di Dante è spesso spietato e sempre colorito. Ecco i principali verdetti:</p></div>
+    <div class="two-col">
+      <div class="col-box">
+        <h4>Dialetti respinti (sud e centro)</h4>
+        <ul>
+          <li><strong>Romano</strong> — «il più brutto di tutti gli italiani»; esempio: <em>Messure, quinto dici?</em></li>
+          <li><strong>Marchigiano / Spoletano</strong> — dialetti affettati e assurdi</li>
+          <li><strong>Siciliano volgare</strong> — quello della gente comune, con pronuncia allungata</li>
+          <li><strong>Pugliese volgare</strong> — «barbarizza torpemente»; esempio: <em>Volzera que chiangesse lo quatraro</em></li>
+          <li><strong>Sardo</strong> — non ha nemmeno un dialetto proprio; imita il latino come le scimmie gli uomini: <em>domus nova, dominus meus</em></li>
+        </ul>
+      </div>
+      <div class="col-box">
+        <h4>Dialetti respinti (nord)</h4>
+        <ul>
+          <li><strong>Fiorentino</strong> — parlato volgare: <em>Manichiamo introcque</em></li>
+          <li><strong>Pisano</strong> — vanaglorioso: <em>Bene andonno li fanti de Fiorensa</em></li>
+          <li><strong>Lucchese</strong> — rustico</li>
+          <li><strong>Senese</strong> — volgare</li>
+          <li><strong>Genovese</strong> — se dimenticassero la Z, dovrebbero tacere o inventarsi una nuova lingua</li>
+          <li><strong>Bolognese</strong> — il migliore dei municipali, ma non l'illustre</li>
+          <li><strong>Veneziano</strong> — esempio: <em>Per le plaghe de Dio tu no verras</em></li>
+        </ul>
+      </div>
+    </div>
+    <div class="content-text">
+      <p>Colpisce l'inclusione del <strong>fiorentino</strong> tra i dialetti condannati. Dante, fiorentino di nascita e in esilio per amore della sua città, condanna senza pietà il parlato quotidiano dei suoi concittadini. Ma separa accuratamente il dialetto popolare dal parlare letterario elevato dei grandi poeti: Guido Cavalcanti, Lapo Gianni e lui stesso sono fiorentini che hanno saputo allontanarsi dal dialetto locale per avvicinarsi al volgare illustre.</p>
+    </div>
+    <div class="pullquote">
+      «Gli illustri eroi Federico Cesare e il suo ben generato figlio Manfredi, mostrando la nobiltà e la rettitudine della loro forma, seguirono le cose umane finché la fortuna lo permise, disdegnando le bestiali. Per cui i nobili di cuore e dotati di grazie cercarono di aderire alla maestà di così grandi principi.»
+      <cite>— Libro I, Cap. XII — Elogio della corte di Federico II</cite>
+    </div>
+  </div>
+  <div class="content-section">
+    <div class="section-title">Il caso dei toscani (Cap. XIII)</div>
+    <div class="content-text">
+      <p>Dante è particolarmente duro con i toscani, che «sembrano arrogarsi il titolo del volgare illustre per la loro follia». L'elenco di chi è caduto in questo errore è lungo e include nomi illustri: Guittone d'Arezzo, Bonagiunta da Lucca, Gallo Pisano, Mino Mocato Senese, Brunetto Latini. Le loro opere, esaminate da vicino, rivelano un linguaggio <em>municipale</em>, non cortese.</p>
+      <p>L'eccezione sono i tre grandi stilnovisti fiorentini — <strong>Guido Cavalcanti, Lapo Gianni</strong> e lo stesso Dante (citato indirettamente) — più <strong>Cino da Pistoia</strong>, che Dante elogia ma «rimanda indegnamente». Questi poeti hanno saputo allontanarsi dal dialetto locale e avvicinarsi al volgare illustre.</p>
+    </div>
+  </div>
+  <div class="key-concepts">
+    <span class="concept-tag">Dialettologia italiana</span><span class="concept-tag">Corte di Federico II</span><span class="concept-tag">Guittone d'Arezzo</span><span class="concept-tag">Guido Cavalcanti</span><span class="concept-tag">Cino da Pistoia</span><span class="concept-tag">Siciliano illustre</span>
+  </div>
+</div></div>
+
+<!-- L1C6 -->
+<div class="tab-panel" id="panel-l1c6"><div class="panel-inner">
+  <div class="panel-header">
+    <div class="panel-num">I·6</div>
+    <div class="panel-titles">
+      <div class="panel-book">✦ Libro I · Capitoli XVI–XIX</div>
+      <div class="panel-title">Il volgare illustre: definizione e quattro nomi</div>
+      <div class="panel-latin">De vulgari illustri, cardinali, aulico et curiali</div>
+    </div>
+  </div>
+  <div class="content-section">
+    <div class="section-title">La pantera trovata: definizione del volgare illustre (Cap. XVI)</div>
+    <div class="content-text">
+      <p>Dopo aver eliminato tutti i dialetti regionali, Dante procede a definire ciò che cerca. Il suo metodo è filosofico: in ogni genere di cose esiste un elemento che serve da misura a tutti gli altri — come l'unità per i numeri, o il bianco per i colori. Allo stesso modo, nelle azioni umane c'è uno standard di riferimento a seconda dell'ambito: la virtù per le azioni umane in generale, la legge per le azioni civili, e <strong>una serie di segni linguistici, morali e di costumi</strong> per le azioni specificamente latine (italiane).</p>
+    </div>
+    <div class="pullquote">
+      «Diciamo illustre, cardinale, aulico e curiale il volgare che è di ogni città latina e non sembra essere di nessuna, e col quale tutti i volgari municipali dei latini vengono misurati e soppesati e comparati.»
+      <cite>— Libro I, Cap. XVI</cite>
+    </div>
+    <div class="content-text">
+      <p>Il volgare illustre non appartiene a nessuna città italiana in particolare: «odora in ogni città e non dimora in nessuna». Come la sostanza più semplice — Dio — è più presente nell'uomo che nel bruto, più nell'animale che nella pianta; così il volgare illustre è più presente in alcune città che in altre, ma in nessuna vive esclusivamente.</p>
+    </div>
+  </div>
+  <div class="content-section">
+    <div class="section-title">I quattro aggettivi del volgare illustre (Cap. XVII–XVIII)</div>
+    <div class="content-text"><p>Dante dedica un capitolo intero a giustificare ciascuno dei quattro aggettivi con cui descrive il volgare illustre:</p></div>
+    <div class="two-col">
+      <div class="col-box">
+        <h4>Illustre — Illustre</h4>
+        <ul>
+          <li>Ciò che illumina e risplende nell'illuminare</li>
+          <li>Elevato dal magistero e dal potere</li>
+          <li>Eleva i suoi cultori con onore e gloria</li>
+          <li>Ha il potere di muovere i cuori umani</li>
+          <li>I suoi poeti superano in fama re e marchesi</li>
+        </ul>
+      </div>
+      <div class="col-box">
+        <h4>Cardinale — Cardinale</h4>
+        <ul>
+          <li>Come il cardine di una porta (<em>cardo</em>)</li>
+          <li>Tutti i dialetti municipali ruotano intorno a esso</li>
+          <li>È il vero <em>paterfamilias</em> di tutti i parlari</li>
+          <li>Ogni giorno estirpa le erbacce dal bosco italiano</li>
+          <li>Pianta innesti e pianticelle nuove</li>
+        </ul>
+      </div>
+    </div>
+    <div class="two-col">
+      <div class="col-box">
+        <h4>Aulicum — Aulico (di corte)</h4>
+        <ul>
+          <li>Se avessimo una corte reale in Italia, sarebbe la lingua palatina</li>
+          <li>Ciò che è comune a tutto il regno merita di vivere nel palazzo</li>
+          <li>Chi vive nelle corti parla sempre in volgare illustre</li>
+          <li>Attualmente «peregrina» perché l'Italia non ha corte unificata</li>
+        </ul>
+      </div>
+      <div class="col-box">
+        <h4>Curiale — Curiale (cortese)</h4>
+        <ul>
+          <li>La «cortesia» è la regola equilibrata di ciò che si deve fare</li>
+          <li>La bilancia di questo equilibrio sta nelle corti migliori</li>
+          <li>Ciò che nelle nostre azioni è ben equilibrato si chiama curiale</li>
+          <li>L'Italia ha le membra di una corte anche senza un principe unico</li>
+        </ul>
+      </div>
+    </div>
+    <div class="info-box">
+      <strong>La corte dispersa d'Italia</strong>
+      La definizione di «curiale» richiede una precisazione che Dante aggiunge: l'Italia non ha una corte unificata come l'Impero tedesco, ma ha le membra di una corte unite dalla luce graziosa della ragione. È una corte dispersa e invisibile, formata dai migliori spiriti del paese. Il volgare illustre è la lingua di questa corte invisibile.
+    </div>
+  </div>
+  <div class="content-section">
+    <div class="section-title">Chiusura del Libro I: il volgare illustre come meta (Cap. XIX)</div>
+    <div class="content-text">
+      <p>Dante conclude il Libro I identificando il volgare illustre con il <em>vulgare latium</em> — la lingua latina (italiana) in senso ampio. Come esiste un dialetto specifico di Cremona, e uno più ampio della Lombardia, e uno di tutta l'Italia settentrionale, così esiste uno di tutta l'Italia: quello che chiamano «volgare latino». Ed è quello usato dai grandi poeti illustri: siciliani, pugliesi, toscani, romagnoli, lombardi e marchigiani.</p>
+    </div>
+  </div>
+  <div class="key-concepts">
+    <span class="concept-tag">Volgare illustre</span><span class="concept-tag">Cardinale / Aulico / Curiale</span><span class="concept-tag">Corte italiana dispersa</span><span class="concept-tag">Vulgare latium</span><span class="concept-tag">Unità linguistica italiana</span>
+  </div>
+</div></div>
+
+<!-- L1C7 -->
+<div class="tab-panel" id="panel-l1c7"><div class="panel-inner">
+  <div class="panel-header">
+    <div class="panel-num">I·7</div>
+    <div class="panel-titles">
+      <div class="panel-book">✦ Libro I · Cap. X — Confronto comparativo</div>
+      <div class="panel-title">Le tre lingue rivali: oc, oïl e sì</div>
+      <div class="panel-latin">De comparatione trium linguarum</div>
+    </div>
+  </div>
+  <div class="content-section">
+    <div class="section-title">Il dibattito tra le tre lingue</div>
+    <div class="content-text"><p>Prima di concentrarsi sull'italiano, Dante dedica un capitolo al confronto tra le tre grandi lingue romanze. Ciascuna presenta argomenti per rivendicare la supremazia letteraria:</p></div>
+    <div class="two-col">
+      <div class="col-box">
+        <h4>Argomenti della lingua oïl (francese)</h4>
+        <ul>
+          <li>È la più facile e deliziosa delle tre</li>
+          <li>Tutta la prosa volgare è sua: la Bibbia in volgare, le gesta di Troia e Roma, le avventure del Re Artù</li>
+          <li>Predomina nei testi narrativi e didattici</li>
+        </ul>
+      </div>
+      <div class="col-box">
+        <h4>Argomenti della lingua oc (provenzale)</h4>
+        <ul>
+          <li>I poeti volgari eloquenti vi poetarono per primi</li>
+          <li>È la più perfetta e dolce per la poesia lirica</li>
+          <li>Peire d'Alvernha e i trovatori più antichi la usarono</li>
+        </ul>
+      </div>
+    </div>
+    <div class="content-text">
+      <p>La <strong>lingua sì (italiano)</strong> rivendica due privilegi: chi ha poetato più dolcemente e sottilmente in volgare sono i suoi cultori familiari — Cino da Pistoia e «il suo amico» (Dante stesso) —; e sembra inoltre appoggiarsi maggiormente alla grammatica latina, il che è «l'argomento più forte per chi lo guarda con ragione».</p>
+    </div>
+    <div class="pullquote">
+      «La terza lingua, che è quella dei latini [italiani], si raccomanda con due privilegi: primo, che coloro che più dolcemente e sottilmente hanno poetato in volgare sono suoi familiari e domestici, come Cino da Pistoia e il suo amico.»
+      <cite>— Libro I, Cap. X</cite>
+    </div>
+  </div>
+  <div class="content-section">
+    <div class="section-title">L'«amico» di Cino: Dante nomina se stesso</div>
+    <div class="content-text">
+      <p>La formula <em>amicus eius</em> — «il suo amico» — che Dante usa per riferirsi a se stesso in tutto il trattato è uno dei gesti retorici più eleganti del testo. Per apparente modestia si astiene dal nominarsi, ma l'identità è inconfondibile per qualsiasi lettore colto dell'epoca. E collocandosi accanto a Cino come i migliori cultori dell'italiano illustre, Dante si pone implicitamente al vertice della tradizione lirica italiana.</p>
+    </div>
+  </div>
+  <div class="key-concepts">
+    <span class="concept-tag">Francese medievale</span><span class="concept-tag">Provenzale / Trovatori</span><span class="concept-tag">Cino da Pistoia</span><span class="concept-tag">Amicus eius (Dante)</span><span class="concept-tag">Competizione tra lingue romanze</span>
+  </div>
+</div></div>
+
+<!-- L2C1 -->
+<div class="tab-panel" id="panel-l2c1"><div class="panel-inner">
+  <div class="panel-header">
+    <div class="panel-num">II·1</div>
+    <div class="panel-titles">
+      <div class="panel-book">✦ Libro II · Capitoli I–II</div>
+      <div class="panel-title">Chi può usare il volgare illustre, e su quali temi?</div>
+      <div class="panel-latin">De dignis usoribus et de materia tractanda</div>
+    </div>
+  </div>
+  <div class="content-section">
+    <div class="section-title">Non tutti possono usarlo (Cap. I)</div>
+    <div class="content-text">
+      <p>Dante apre il Libro II con una tesi che potrebbe sembrare elitaria ma che ha una solida base filosofica: <strong>non tutti i versificatori devono usare il volgare illustre</strong>. Sebbene a prima vista sembri che ogni poeta debba ornare i propri versi con il meglio disponibile, Dante respinge questo ragionamento.</p>
+      <p>Il suo argomento si basa sull'idea di proporzionalità conveniente: come la magnificenza si addice solo ai grandi signori, e la porpora ai nobili, così il volgare illustre si addice solo a chi ha <strong>ingegno e scienza</strong> eccellenti. Chi non li possiede e lo usa, come un bue bardato o un porco con la cintura del cavaliere, non è ornato ma ridicolizzato.</p>
+    </div>
+    <div class="latin-box">
+      <div class="latin-col"><span class="col-label">Latino</span>Nam nec bovem epiphiatum nec balteatum suem dicemus ornatum, immo potius deturpatum ridemus illum.</div>
+      <div class="trans-col"><span class="col-label">Traduzione</span>Né diremo ornato il bue bardato né il porco con la cintura, ma li ridiamo come deturpati.</div>
+    </div>
+  </div>
+  <div class="content-section">
+    <div class="section-title">I tre temi degni: armi, amore e virtù (Cap. II)</div>
+    <div class="content-text">
+      <p>Come solo alcuni poeti possono usare il volgare illustre, così solo alcuni <strong>temi</strong> sono degni di esso. Per stabilire quali, Dante parte da un'antropologia tripartita: l'essere umano è insieme vegetativo (cerca l'utile), animale (cerca il dilettevole) e razionale (cerca l'onesto). Le cose massime in ciascuna di queste dimensioni sono gli unici temi degni del volgare illustre.</p>
+    </div>
+    <div class="two-col">
+      <div class="col-box">
+        <h4>I tre temi supremi</h4>
+        <ul>
+          <li><strong>Salute / benessere</strong> → Le armi (<em>armorum probitas</em>)</li>
+          <li><strong>Venere / amore</strong> → La poesia amorosa (<em>amoris accensio</em>)</li>
+          <li><strong>Virtù / onestà</strong> → La rettitudine morale (<em>directio voluntatis</em>)</li>
+        </ul>
+      </div>
+      <div class="col-box">
+        <h4>Poeti che li hanno trattati</h4>
+        <ul>
+          <li>Armi → <strong>Bertran de Born</strong> (provenzale)</li>
+          <li>Amore → <strong>Arnaut Daniel</strong> (provenzale)</li>
+          <li>Virtù → <strong>Giraut de Bornelh</strong> (provenzale)</li>
+          <li>Amore (it.) → <strong>Cino da Pistoia</strong></li>
+          <li>Virtù (it.) → <strong>Dante</strong> («il suo amico»)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="content-text">
+      <p>Dante nota con un certo orgoglio che <strong>nessun poeta italiano ha ancora trattato il tema delle armi</strong> in volgare illustre. Questa osservazione è al tempo stesso critica e una sfida implicita. La <em>Commedia</em>, che nasce poco dopo, non risponde a questa sfida in modo diretto, ma la supera ampiamente con la sua grandezza epica.</p>
+    </div>
+  </div>
+  <div class="key-concepts">
+    <span class="concept-tag">Armi, amore, virtù</span><span class="concept-tag">Bertran de Born</span><span class="concept-tag">Arnaut Daniel</span><span class="concept-tag">Giraut de Bornelh</span><span class="concept-tag">Dignità poetica</span><span class="concept-tag">Ingegno e scienza</span>
+  </div>
+</div></div>
+
+<!-- L2C2 -->
+<div class="tab-panel" id="panel-l2c2"><div class="panel-inner">
+  <div class="panel-header">
+    <div class="panel-num">II·2</div>
+    <div class="panel-titles">
+      <div class="panel-book">✦ Libro II · Capitoli III–VIII</div>
+      <div class="panel-title">La canzone come forma suprema e lo stile tragico</div>
+      <div class="panel-latin">De cantione et stilo tragico</div>
+    </div>
+  </div>
+  <div class="content-section">
+    <div class="section-title">La canzone, forma più nobile (Cap. III)</div>
+    <div class="content-text">
+      <p>Tra tutte le forme metriche — canzone, ballata, sonetto e altre — Dante dichiara che la <strong>canzone</strong> è la più eccellente, e che i temi più nobili devono essere trattati in essa. I suoi argomenti:</p>
+      <p><strong>1.</strong> La canzone si basta da sola: non ha bisogno di esecutori esterni (come la ballata, che richiede i danzatori). <strong>2.</strong> Apporta più onore al suo autore di qualsiasi altra forma. <strong>3.</strong> È la più gelosamente conservata nei libri — segno della sua nobiltà. <strong>4.</strong> È l'unica che contiene la totalità dell'arte: tutto ciò che c'è d'arte nelle altre forme è presente anche nella canzone, ma non viceversa.</p>
+    </div>
+  </div>
+  <div class="content-section">
+    <div class="section-title">Lo stile tragico (Cap. IV)</div>
+    <div class="content-text">
+      <p>Dante distingue tre stili in base al tema: il <strong>tragico</strong> (per i temi superiori), il <strong>comico</strong> (per i medi) e l'<strong>elegiaco</strong> (per gli inferiori e tristi). Per i temi del volgare illustre — armi, amore e virtù — è obbligatorio lo stile tragico.</p>
+      <p>Lo stile tragico esige la coincidenza di tre elementi: <strong>gravità della sentenza</strong>, <strong>superbia dei versi</strong> (la loro eccellenza metrica) e <strong>elevazione della costruzione e del vocabolario</strong>. Solo quando questi tre elementi coincidono si può parlare di vero stile tragico.</p>
+    </div>
+    <div class="pullquote">
+      «Si guardi dunque ciascuno e distingua bene ciò che diciamo; e quando intenda cantare queste tre cose pure, o ciò che direttamente ne consegue, beva prima dall'Elicona, tenda le corde al massimo, e poi incominci a muovere il plettro con sicurezza.»
+      <cite>— Libro II, Cap. IV</cite>
+    </div>
+    <div class="content-text">
+      <p>L'avvertimento finale del capitolo è severo: si vergognino coloro che, privi di arte e di scienza e confidando solo nell'ingegno, si precipitano a cantare i temi più elevati. Se per natura o per pigrizia sono oche, non pretendano di imitare l'aquila che si lancia verso le stelle.</p>
+    </div>
+  </div>
+  <div class="content-section">
+    <div class="section-title">Definizione della canzone (Cap. VIII)</div>
+    <div class="content-text"><p>Dante offre una definizione tecnica precisa della canzone:</p></div>
+    <div class="latin-box">
+      <div class="latin-col"><span class="col-label">Latino</span>cantio [...] est equalium stantiarum sine responsorio ad unam sententiam tragica coniugatio.</div>
+      <div class="trans-col"><span class="col-label">Traduzione</span>La canzone è l'unione tragica di stanze uguali, senza responsorio, orientate a una sola sentenza.</div>
+    </div>
+    <div class="content-text">
+      <p>Quattro condizioni: <strong>1)</strong> stanze uguali (stessa struttura metrica in tutte le strofe); <strong>2)</strong> senza responsorio (a differenza della ballata, che richiede il ritornello); <strong>3)</strong> orientate a una sola sentenza (unità tematica); <strong>4)</strong> in stile tragico. La canzone che cita come esempio della propria produzione è <em>Donne ch'avete intelletto d'amore</em>, dal secondo libro della <em>Vita Nova</em>.</p>
+    </div>
+  </div>
+  <div class="key-concepts">
+    <span class="concept-tag">Canzone lirica medievale</span><span class="concept-tag">Stile tragico / comico / elegiaco</span><span class="concept-tag">Ballata e responsorio</span><span class="concept-tag">Donne ch'avete intelletto d'amore</span><span class="concept-tag">Arte poetica medievale</span>
+  </div>
+</div></div>
+
+<!-- L2C3 -->
+<div class="tab-panel" id="panel-l2c3"><div class="panel-inner">
+  <div class="panel-header">
+    <div class="panel-num">II·3</div>
+    <div class="panel-titles">
+      <div class="panel-book">✦ Libro II · Capitoli IX–XII</div>
+      <div class="panel-title">La stanza: struttura, musica e metrica</div>
+      <div class="panel-latin">De stantia et eius partibus: fronte, pedes, sirma</div>
+    </div>
+  </div>
+  <div class="content-section">
+    <div class="section-title">Cos'è la stanza (Cap. IX)</div>
+    <div class="content-text">
+      <p>La <strong>stanza</strong> (strofa) è alla canzone ciò che la stanza è alla casa: la dimora di tutta l'arte. Contiene in sé la totalità dell'artificio metrico: le stanze successive devono semplicemente riprodurre il modello della prima, senza arrogarsi alcun elemento nuovo.</p>
+      <p>L'arte della canzone si articola intorno a tre elementi: <strong>1)</strong> la divisione del canto; <strong>2)</strong> la relazione tra le parti; <strong>3)</strong> il numero di versi e sillabe. La rima, nota Dante, non è un elemento proprio dell'arte della canzone in senso stretto: il poeta ha libertà di innovare le rime in ogni stanza o di ripeterle a suo piacere.</p>
+    </div>
+  </div>
+  <div class="content-section">
+    <div class="section-title">Le parti della stanza (Cap. X)</div>
+    <div class="content-text"><p>Dante distingue due tipi fondamentali di stanza in base alla struttura musicale:</p></div>
+    <div class="two-col">
+      <div class="col-box">
+        <h4>Stanza continua (senza diesis)</h4>
+        <ul>
+          <li>Un'unica melodia continua fino alla fine</li>
+          <li>Senza ripetizione di moduli melodici</li>
+          <li>Senza volta (cambio di melodia)</li>
+          <li>Arnaut Daniel la usò frequentemente</li>
+          <li>Dante la usa in <em>Al poco giorno</em> (sestina)</li>
+        </ul>
+      </div>
+      <div class="col-box">
+        <h4>Stanza con diesis (con volta)</h4>
+        <ul>
+          <li>Ha un punto d'inflessione melodica (<em>diesis</em> = <em>volta</em>)</li>
+          <li>Se la ripetizione è prima della diesis → ha <strong>piedi</strong></li>
+          <li>Se la ripetizione è dopo → ha <strong>versi</strong></li>
+          <li>Se non c'è ripetizione prima → ha <strong>fronte</strong></li>
+          <li>Se non c'è ripetizione dopo → ha <strong>sirma</strong> o coda</li>
+        </ul>
+      </div>
+    </div>
+    <div class="info-box">
+      <strong>Il vocabolario tecnico della canzone</strong>
+      Dante sta qui codificando per la prima volta in italiano (sebbene in latino) il vocabolario tecnico che descrive la forma della canzone trobadorica così come la praticano i poeti del Dolce Stil Novo. I termini <em>fronte</em>, <em>piedi</em>, <em>sirma/coda</em> e <em>volta</em> sono gli stessi che userà nel <em>Convivio</em> e che diventeranno il vocabolario standard della metrica italiana medievale.
+    </div>
+  </div>
+  <div class="content-section">
+    <div class="section-title">L'endecasillabo come verso supremo (Cap. V e XII)</div>
+    <div class="content-text">
+      <p>Tra tutti i versi italiani — dal trisillabo all'endecasillabo — Dante proclama che l'<strong>endecasillabo è il più nobile</strong>, per tre ragioni: occupa più tempo nella pronuncia, ha maggiore capacità di sentenza, costruzione e vocabolario, e in esso si moltiplicano tutti i caratteri dell'eccellenza.</p>
+      <p>Segnala che tutti i grandi poeti illustri hanno iniziato le loro canzoni più celebri con l'endecasillabo: Giraut de Bornelh, il Re di Navarra (Thibaut de Champagne), Guido Guinizelli, il Giudice de' Colonne di Messina, Rinaldo d'Aquino, Cino da Pistoia, e lui stesso. Cita in particolare la canzone di Guido Cavalcanti <em>Donna me prega</em> e la propria <em>Donne ch'avete</em>, entrambe composte interamente di endecasillabi.</p>
+    </div>
+    <div class="pullquote">
+      «L'endecasillabo sembra essere il verso più nobile, tanto per l'occupazione del tempo quanto per la capacità di sentenza, di costruzione e di vocabolario.»
+      <cite>— Libro II, Cap. V</cite>
+    </div>
+    <div class="content-text">
+      <p>La gerarchia dei versi, dal più nobile al meno nobile, è: endecasillabo → settenario → quinario → trisillabo. I versi parisillabi (di numero pari di sillabe) si usano raramente perché «conservano la natura dei numeri pari, che sussistono per i dispari come la materia per la forma».</p>
+    </div>
+  </div>
+  <div class="key-concepts">
+    <span class="concept-tag">Stanza / Strofa</span><span class="concept-tag">Fronte, piedi, sirma</span><span class="concept-tag">Diesis / Volta</span><span class="concept-tag">Endecasillabo</span><span class="concept-tag">Arnaut Daniel</span><span class="concept-tag">Guido Cavalcanti</span>
+  </div>
+</div></div>
+
+<!-- L2C4 -->
+<div class="tab-panel" id="panel-l2c4"><div class="panel-inner">
+  <div class="panel-header">
+    <div class="panel-num">II·4</div>
+    <div class="panel-titles">
+      <div class="panel-book">✦ Libro II · Capitoli VI–VII e XIII–XIV</div>
+      <div class="panel-title">Costruzione, vocabolario, rima e la fine incompiuta</div>
+      <div class="panel-latin">De constructione, vocabulis, rithimis et fine operis</div>
+    </div>
+  </div>
+  <div class="content-section">
+    <div class="section-title">La costruzione elevata (Cap. VI)</div>
+    <div class="content-text"><p>Dante stabilisce quattro gradi di costruzione, dal meno al più eccellente:</p></div>
+    <div class="two-col">
+      <div class="col-box">
+        <h4>I quattro gradi</h4>
+        <ul>
+          <li><strong>Insipido</strong> — quello dei rozzi: <em>Pietro ama molto la signora Berta</em></li>
+          <li><strong>Sapido puro</strong> — quello degli scolari rigidi: frasi corrette ma fredde</li>
+          <li><strong>Sapido e bello</strong> — quello dei retori superficiali: linguaggio ornato ma senza elevazione</li>
+          <li><strong>Sapido, bello e sublime</strong> — quello dei dettatori illustri: la costruzione che cerchiamo</li>
+        </ul>
+      </div>
+      <div class="col-box">
+        <h4>Esempio di costruzione sublime</h4>
+        <ul>
+          <li><em>«Eiecta maxima parte florum de sinu tuo, Florentia, nequicquam Trinacriam Totila secundus adivit»</em></li>
+          <li>«Espulsa la maggior parte dei fiori dal tuo seno, Firenze, invano il secondo Totila marciò verso la Sicilia»</li>
+          <li>Solo le canzoni illustri sono tessute con questo grado</li>
+        </ul>
+      </div>
+    </div>
+    <div class="content-text">
+      <p>Dante chiude questo capitolo esortando gli ignoranti che continuano a elogiare Guittone d'Arezzo — «mai abituato a deporre la sua volgarità nelle parole e nella costruzione» — a tacere. Il giudizio su Guittone, già condannato nel Libro I, si ribadisce qui sul piano dello stile.</p>
+    </div>
+  </div>
+  <div class="content-section">
+    <div class="section-title">Il vocabolario illustre (Cap. VII)</div>
+    <div class="content-text"><p>Dante classifica le parole per tipo e propone un vaglio per selezionare quelle degne dello stile tragico:</p></div>
+    <div class="info-box">
+      <strong>Parole escluse dallo stile tragico</strong>
+      Si escludono: le parole puerili (<em>mamma, babbo, mate</em>); le femminili per la loro eccessiva soavità (<em>dolciada, placevole</em>); le rustiche per l'asprezza (<em>greggia, cetra</em>); e le urbane troppo lisce o troppo scabre (<em>femina, corpo</em>).
+    </div>
+    <div class="content-text">
+      <p>Rimangono due categorie utilizzabili: le parole <strong>pettinate</strong> (<em>pexa</em>) — trisillabe o vicine al trisillabo, senza aspirazione, senza accento acuto né circonflesso, senza doppie z o x, senza geminazione di liquide — che lasciano nel parlante una soavità quasi tattile: <em>amore, donna, disio, virtute, donare, letizia, salute</em>. E le parole <strong>arruffate</strong> (<em>yrsuta</em>) — necessarie od ornative, con l'asprezza di aspirazione o consonanti difficili — come <em>terra, onore, speranza, gravità, impossibilità</em>.</p>
+      <p>La miscela armoniosa di parole pettinate e arruffate è quella che produce la bellezza dello stile tragico. Dante cita persino l'esempio della parola più lunga che riesce a concepire in italiano: <em>sovramagnificentissimamente</em> — di undici sillabe, un endecasillabo da sola — come limite teorico del vocabolario illustre.</p>
+    </div>
+  </div>
+  <div class="content-section">
+    <div class="section-title">Le rime (Cap. XIII)</div>
+    <div class="content-text">
+      <p>In materia di rima, Dante concede grande libertà al poeta, ma segnala tre vizi che il poeta cortese deve evitare:</p>
+      <p><strong>1.</strong> La ripetizione eccessiva della stessa rima (salvo che la novità artistica lo giustifichi). <strong>2.</strong> L'equivocazione inutile — l'uso di parole omofone come rime, che nuoce sempre al senso. <strong>3.</strong> L'asprezza delle rime, salvo che sia mescolata con la soavità: la mescolanza di rime soavi e aspre è ciò che fa brillare la tragedia.</p>
+    </div>
+  </div>
+  <div class="content-section">
+    <div class="section-title">La fine incompiuta (Cap. XIV)</div>
+    <div class="content-text">
+      <p>Il testo si interrompe al capitolo XIV del Libro II, nel mezzo di una discussione sul numero di versi e sillabe nella stanza. Dante ha appena stabilito che alcune stanze «sembrano appetire la prolissità» e altre no, e che i temi negativi devono risolversi rapidamente mentre quelli positivi possono svilupparsi con prolissità conveniente... e qui il testo si taglia.</p>
+      <p>Il piano annunciato era di quattro libri: il Libro III avrebbe trattato il <strong>volgare medio</strong> (e le ballate), e il Libro IV il <strong>volgare umile</strong>. Questi libri non furono mai scritti, o non ci sono pervenuti. La <em>Commedia</em>, che Dante iniziò probabilmente negli stessi anni, assorbì tutta la sua energia creativa e rese superfluo il trattato teorico: l'opera stessa era la dimostrazione.</p>
+    </div>
+    <div class="pullquote">
+      «Le parole che riguardano le cose negative devono sempre affrettarsi verso la fine, e le altre giungere alla fine con una prolissità conveniente...»
+      <cite>— Libro II, Cap. XIV — ultime parole del trattato</cite>
+    </div>
+  </div>
+  <div class="key-concepts">
+    <span class="concept-tag">Parole pexa e yrsuta</span><span class="concept-tag">Costruzione sublime</span><span class="concept-tag">Rima: tre vizi</span><span class="concept-tag">Guittone d'Arezzo</span><span class="concept-tag">sovramagnificentissimamente</span><span class="concept-tag">Opera incompiuta</span><span class="concept-tag">La Commedia come risposta</span>
+  </div>
+</div></div>
+
+</div>
+<div class="footer">✦ &nbsp; TRADUZIONE E SINTESI ELABORATE SUL TESTO LATINO INTEGRALE &nbsp; · &nbsp; DANTE ALIGHIERI, C. 1303–1305 &nbsp; ✦</div>
+</div>
+
+<script>
+function showTab(id){
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('panel-'+id).classList.add('active');
+  document.getElementById('btn-'+id).classList.add('active');
+  window.scrollTo({top:document.querySelector('.tabs-wrapper').offsetTop-20,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
